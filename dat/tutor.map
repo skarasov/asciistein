@@ -1,0 +1,28 @@
+20 20 ./dat/ss1.asc _ 60 10 0
+11111111111111111111
+1         1        1
+1  d               1
+1       @@@        1
+1       @@@        1
+1         1        1
+1         1        1
+1    33   1        1
+1    33   11 1111111
+1                  1
+1                  1
+1                  1
+1   222          ###
+1   222          ###
+1   222            1
+1                  1
+1                  1
+1                  1
+1                  1
+11111111111111111111
+
+# Map file structure:
+# width height sky_filename bg_char bgcolor r g b\n array of data (chars\n * height)
+# "u", "d", "l", "r" - player pos and angle (up, down, left, right on map)
+# " " or ac.MAP_AUX_EMPTY - for free cell
+# "1" - "9" - for name of walls "sm1.asc" ?
+# "#", "@", "O" etc. - for no sprite walls (ac.MAP_NOSPRITE_WALL_LIST)
