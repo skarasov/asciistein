@@ -24,3 +24,6 @@ MAX_DEPTH: int = 25  # room recomended not bigger then 20 x 20 cells, MAX_DEPTH_
 MAX_DEPTH_CHAR: int = 126  # ord("~")
 
 SCREEN_DIST: float = SCREEN_WIDTH / 2.0 / m.tan(HALF_FOV)
+
+# /dev/uinput
+KBD_DEV: str = "/dev/input/event4"

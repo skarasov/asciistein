@@ -1,9 +1,10 @@
 # KEYBOARD
-# In linux user must be in the "input" group to access kbd events
+# In linux user must be elevated to access kbd events
 # In windows captures "global" keboard, see GetAsyncKeyState()
 # Can add additional key_id + KEYS: {key_id: (name, win_code, linux_code)}
 
 import os
+import aux_consts as ac
 if os.name == "nt":
     import msvcrt
     import ctypes
@@ -120,7 +121,7 @@ class KB:
         else:
             self.kb_state: array.array[int] = array.array("B", bytes(0x2FF // 8 + 1))
             self.evioc_kb_state: int = self.eviocgkey(len(self.kb_state))
-            self.kbd: TextIO = open("/dev/uinput", "r")
+            self.kbd: TextIO = open(ac.KBD_DEV, "r")
 
     def __del__(self) -> None:
         """
